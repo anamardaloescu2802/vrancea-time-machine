@@ -1,0 +1,23 @@
+@startuml
+title Arhitectura generala - Vrancea Time Machine
+left to right direction
+skinparam componentStyle rectangle
+
+actor Utilizator as U
+component Interfata_web as UI
+component API_Express as API
+component Job_actualizare as JOB
+cloud USGS_API as EXT
+cloud ArcGIS_Basemaps as GIS
+database Supabase_PostGIS as DB
+component Supabase_Auth as AUTH
+
+U --> UI
+UI --> GIS : harta de baza, teren 3D
+UI --> API : REST JSON/GeoJSON
+UI --> AUTH : login
+API --> DB : citire/scriere, ST_DWithin
+API --> AUTH : verificare rol
+JOB --> EXT : preluare cutremure noi
+JOB --> DB : inserare date
+@enduml

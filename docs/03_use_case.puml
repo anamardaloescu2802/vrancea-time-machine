@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+actor Vizitator as V
+actor Utilizator as U
+actor Administrator as A
+U --|> V
+A --|> U
+
+rectangle Vrancea_Time_Machine {
+  usecase (Vizualizare harta cutremure) as UC1
+  usecase (Filtrare dupa magnitudine, adancime, perioada) as UC2
+  usecase (Explorare in timp cu time slider) as UC3
+  usecase (Vizualizare heatmap) as UC4
+  usecase (Cautare cutremure pe raza) as UC5
+  usecase (Vizualizare 3D hipocentre) as UC6
+  usecase (Consultare dashboard) as UC7
+  usecase (Inregistrare si autentificare) as UC8
+  usecase (Verificare risc seismic al unei locatii) as UC13
+  usecase (Salvare locatii monitorizate) as UC9
+  usecase (Configurare setari notificari) as UC14
+  usecase (Primire notificari la cutremur nou) as UC10
+  usecase (Raportare Am simtit cutremurul) as UC15
+  usecase (Import si actualizare date) as UC11
+  usecase (Gestionare utilizatori si roluri) as UC12
+}
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+V --> UC7
+V --> UC8
+V --> UC13
+U --> UC9
+U --> UC14
+U --> UC10
+U --> UC15
+A --> UC11
+A --> UC12
+@enduml

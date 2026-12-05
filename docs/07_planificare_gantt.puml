@@ -1,0 +1,52 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam LegendBackgroundColor white
+skinparam LegendBorderColor white
+
+!define X() <#FFFF40>　
+!define O() <#FFFFFF>　
+
+legend
+| Task | Responsabil | M0 (L8) | M1 (L10) | M2 (L11) | M3 (L12) | M4 (L13) |
+| T1 Cont Docmost și documentația inițială | Toți | X() | O() | O() | O() | O() |
+| T2 Trello și GitHub cu README | Ana | O() | X() | O() | O() | O() |
+| T3 Proiect Supabase și PostGIS | Ana | O() | X() | O() | O() | O() |
+| T4 Tabele și index spațial GiST | Ana | O() | X() | O() | O() | O() |
+| T5 Import USGS în earthquakes | Ana | O() | X() | O() | O() | O() |
+| T6 Backend Express și GET /api/earthquakes | Ana | O() | X() | O() | O() | O() |
+| T7 Pagina web cu MapView și basemap | Vlad-Ioan | O() | X() | O() | O() | O() |
+| T8 Layer de cutremure din API | Vlad-Ioan | O() | X() | O() | O() | O() |
+| T12 Supabase Auth, profiles și roluri | Alexandru | O() | X() | O() | O() | O() |
+| T14 Middleware JWT și rol | Alexandru | O() | X() | O() | O() | O() |
+| T9 Simbolizare și popup | Vlad-Ioan | O() | O() | X() | O() | O() |
+| T10 TimeSlider și filtrare temporală | Vlad-Ioan | O() | O() | X() | O() | O() |
+| T11 Panou de filtre | Vlad-Ioan | O() | O() | X() | O() | O() |
+| T13 Formulare de înregistrare și login | Alexandru | O() | O() | X() | O() | O() |
+| T15 CRUD locații monitorizate | Alexandru | O() | O() | X() | O() | O() |
+| T16 Endpoint căutare pe rază (ST_DWithin) | Ana | O() | O() | X() | O() | O() |
+| T17 Alegere punct și rază în interfață | Vlad-Ioan | O() | O() | X() | O() | O() |
+| T18 Heatmap și comutare puncte/heatmap | Vlad-Ioan | O() | O() | X() | O() | O() |
+| T19 Vizualizare 3D (SceneView) | Alexandru | O() | O() | X() | O() | O() |
+| T20 Endpoint GET /api/stats | Ana | O() | O() | X() | O() | O() |
+| T29 Scor de risc seismic (GET /api/risk) | Ana | O() | O() | X() | O() | O() |
+| T31 Setări de notificare (tabel, API, pagină) | Alexandru | O() | O() | X() | O() | O() |
+| T34 felt_reports și endpoint-uri | Ana | O() | O() | X() | O() | O() |
+| T21 Dashboard cu grafice | Alexandru | O() | O() | O() | X() | O() |
+| T22 Job cron și generare alerte | Ana | O() | O() | O() | X() | O() |
+| T23 Panou de administrare | Alexandru | O() | O() | O() | X() | O() |
+| T24 Testare și corectarea erorilor | Toți | O() | O() | O() | X() | O() |
+| T30 Card cu scorul de risc în interfață | Vlad-Ioan | O() | O() | O() | X() | O() |
+| T32 Centru de notificări în timp real | Alexandru | O() | O() | O() | X() | O() |
+| T33 Notificări pe email | Ana | O() | O() | O() | X() | O() |
+| T35 Formular Am simțit cutremurul și layer pe hartă | Vlad-Ioan | O() | O() | O() | X() | O() |
+| T25 Polish de interfață și responsive | Vlad-Ioan | O() | O() | O() | O() | X() |
+| T26 Deploy și link demo | Ana | O() | O() | O() | O() | X() |
+| T27 Documentația finală și exportul sesiunilor AI | Toți | O() | O() | O() | O() | X() |
+| T28 Pregătirea prezentării finale | Toți | O() | O() | O() | O() | X() |
+endlegend
+
+@enduml

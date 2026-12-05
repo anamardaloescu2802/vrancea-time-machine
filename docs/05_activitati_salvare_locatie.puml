@@ -1,0 +1,36 @@
+@startuml
+title Salvarea unei locatii monitorizate
+|Utilizator|
+start
+:Apasa Salveaza locatia;
+|Interfata|
+if (Utilizator neautentificat?) then (Da)
+  :Afiseaza formularul de login;
+  |Utilizator|
+  :Introduce emailul si parola;
+  |Supabase Auth|
+  :Verifica datele de autentificare;
+  if (Autentificare reusita?) then (Nu)
+    |Interfata|
+    :Afiseaza eroare de autentificare;
+    stop
+  endif
+endif
+|Utilizator|
+:Introduce numele, raza si magnitudinea minima;
+|Interfata|
+:Trimite POST /api/locations cu token JWT;
+|API|
+:Verifica tokenul si rolul;
+if (Token valid?) then (Nu)
+  :Returneaza eroare 401;
+  |Interfata|
+  :Cere reautentificarea;
+  stop
+endif
+|Baza de date|
+:Salveaza locatia in monitored_locations;
+|Interfata|
+:Afiseaza locatia in lista Locatiile mele;
+stop
+@enduml

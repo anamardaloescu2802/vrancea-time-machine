@@ -1,0 +1,41 @@
+@startuml
+title Notificare la cutremur nou
+|Job actualizare|
+start
+:Porneste la ora programata;
+:Cere cutremurele noi de la USGS;
+if (USGS raspunde?) then (Nu)
+  :Scrie eroarea in import_log;
+  stop
+endif
+|Baza de date|
+:Salveaza cutremurele noi fara duplicate, dupa usgs_id;
+|Job actualizare|
+if (Exista cutremure noi?) then (Nu)
+  :Scrie in import_log ca nu s-au adaugat inregistrari;
+  stop
+endif
+repeat
+  :Ia urmatorul cutremur nou;
+  |Baza de date|
+  :Cauta locatiile monitorizate din raza cutremurului;
+  |Job actualizare|
+  if (Magnitudinea depaseste pragul utilizatorului?) then (Da)
+    |Baza de date|
+    :Insereaza notificarea in tabelul alerts;
+    |Job actualizare|
+    fork
+      :Trimite email daca utilizatorul l-a activat;
+    fork again
+      :Trimite notificarea in aplicatie prin Realtime;
+    end fork
+    |Utilizator|
+    :Vede notificarea in centrul de notificari;
+    |Job actualizare|
+  else (Nu)
+    :Nu se creeaza notificare;
+  endif
+repeat while (Mai sunt cutremure noi?) is (Da) not (Nu)
+:Scrie rezultatul in import_log;
+stop
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+title Cautarea cutremurelor pe raza
+|Utilizator|
+start
+:Deschide harta;
+repeat
+  :Alege un punct pe harta sau introduce o adresa;
+  :Seteaza raza si magnitudinea minima;
+  |Interfata|
+  :Valideaza parametrii;
+  if (Parametri valizi?) then (Da)
+    :Trimite cererea GET /api/earthquakes/near;
+    |API|
+    :Verifica parametrii si pregateste interogarea;
+    |Baza de date|
+    :Ruleaza interogarea cu ST_DWithin;
+    |API|
+    if (Interogare reusita?) then (Da)
+      if (Exista cutremure in raza?) then (Da)
+        :Returneaza rezultatele in format GeoJSON;
+        |Interfata|
+        fork
+          :Afiseaza cutremurele pe harta;
+        fork again
+          :Deseneaza cercul razei;
+        fork again
+          :Actualizeaza numarul de rezultate din panou;
+        end fork
+      else (Nu)
+        |Interfata|
+        :Afiseaza mesajul Nu exista cutremure in raza aleasa;
+      endif
+    else (Nu)
+      :Returneaza eroare 500;
+      |Interfata|
+      :Afiseaza mesajul Datele nu pot fi incarcate acum;
+    endif
+  else (Nu)
+    :Afiseaza mesaj de eroare pentru parametri invalizi;
+  endif
+  |Utilizator|
+  :Analizeaza rezultatele;
+repeat while (Vrea sa modifice cautarea?) is (Da) not (Nu)
+stop
+@enduml

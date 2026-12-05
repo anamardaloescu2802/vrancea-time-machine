@@ -1,0 +1,61 @@
+@startuml
+entity earthquakes {
+  *id : bigint
+  --
+  usgs_id : text
+  event_time : timestamptz
+  depth_km : float
+  magnitude : float
+  place : text
+  geom : geometry
+}
+entity profiles {
+  *user_id : uuid
+  --
+  role : text
+}
+entity monitored_locations {
+  *id : bigint
+  --
+  user_id : uuid
+  name : text
+  radius_km : float
+  min_magnitude : float
+  geom : geometry
+}
+entity notification_settings {
+  *user_id : uuid
+  --
+  enabled : boolean
+  min_magnitude : float
+  radius_km : float
+  in_app : boolean
+  email : boolean
+}
+entity alerts {
+  *id : bigint
+  --
+  user_id : uuid
+  location_id : bigint
+  earthquake_id : bigint
+  created_at : timestamptz
+  is_read : boolean
+  email_sent : boolean
+}
+entity felt_reports {
+  *id : bigint
+  --
+  user_id : uuid
+  earthquake_id : bigint
+  intensity : int
+  reported_at : timestamptz
+  geom : geometry
+}
+profiles ||--o{ monitored_locations
+profiles ||--|| notification_settings
+monitored_locations ||--o{ alerts
+earthquakes ||--o{ alerts
+profiles ||--o{ alerts
+profiles ||--o{ felt_reports
+earthquakes ||--o{ felt_reports
+@enduml
