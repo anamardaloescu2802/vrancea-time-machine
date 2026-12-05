@@ -43,24 +43,6 @@ Proiect pentru cursul de GIS (ISI), 2026.
 - `data/` – scripturi de import și date de test
 - `docs/` – diagrame (fișierele sursă `.puml` și imaginile din `docs/images/`)
 
-## Cum rulezi proiectul
-
-1. Clonează repository-ul:
-   ```
-   git clone https://github.com/anamardaloescu2802/vrancea-time-machine.git
-   cd vrancea-time-machine
-   ```
-2. Backend:
-   ```
-   cd backend
-   cp .env.example .env
-   npm install
-   npm start
-   ```
-   În `.env` completezi cheile Supabase. Fișierul `.env` nu se urcă în repository.
-3. Frontend: se completează după ce există
-4. Importul datelor: se completează după ce există scriptul
-
 ## Documentație
 
 - Documentație funcțională și tehnică: https://ip.dataecho.ro/share/czxfb5nnbt/p/documentatie-functionala-si-tehnica-hjhjLexLYm
