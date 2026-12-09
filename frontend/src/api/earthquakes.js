@@ -4,12 +4,12 @@ import { config } from "../config.js";
  * Contract (Documentatie > Structurarea interfetelor aplicatiilor):
  *   GET /api/earthquakes?from&to&minMag&maxMag&maxDepth  ->  GeoJSON FeatureCollection
  *
- * Presupunere (de confirmat cu Ana, T6): fiecare Feature are geometrie Point [lon, lat]
- * si in `properties` coloanele din backend/sql/01_tabele.sql:
- *   id (id USGS), event_time (ISO 8601), lat, lon, depth_km, magnitude, place, source
+ * Implementat de Ana in backend/src/server.js (T6): fiecare Feature are geometrie
+ * Point [lon, lat] si `properties` { id, event_time (ISO 8601), magnitude, depth_km, place }.
+ * Serverul accepta si `limit` (implicit 5000); `maxMag` nu e inca filtrat pe server.
  */
 
-const PARAMS = ["from", "to", "minMag", "maxMag", "maxDepth"];
+const PARAMS = ["from", "to", "minMag", "maxMag", "maxDepth", "limit"];
 
 /** Construieste query string-ul din filtre, ignorand valorile goale. */
 export function buildEarthquakesQuery(filters = {}) {
@@ -40,8 +40,8 @@ export function filterFeatures(features, filters = {}) {
 }
 
 async function fetchFromMock(filters) {
-  // TODO(mock): inlocuieste cand e gata T6 (Ana) - GET /api/earthquakes in Express.
-  // Snapshot exportat din tabelul earthquakes din Supabase (839 de cutremure, 1990-2026).
+  // Mod offline (VITE_USE_MOCKS=true): snapshot exportat din tabelul earthquakes
+  // din Supabase (839 de cutremure, 1990-2026), pentru lucru fara backend.
   const { default: raw } = await import("../mocks/earthquakes.geojson?raw");
   const data = JSON.parse(raw);
   return { ...data, features: filterFeatures(data.features, filters) };

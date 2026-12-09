@@ -59,6 +59,15 @@ describe("featureToAttributes", () => {
     expect(a).toMatchObject({ oid: 1, id: "us7000abcd", lon: 26.6, lat: 45.7, depth_km: 96, magnitude: 5.8, source: "USGS" });
     expect(a.event_time).toBe(Date.parse("2004-10-27T20:34:36Z"));
   });
+  it("accepta formatul exact din backend/src/server.js (fara lat/lon/source in properties)", () => {
+    const fromApi = {
+      type: "Feature",
+      id: "us7000tyw8",
+      geometry: { type: "Point", coordinates: [26.4453, 45.6902] },
+      properties: { id: "us7000tyw8", event_time: "2026-11-18T00:48:55.603+00:00", magnitude: 5.3, depth_km: 126.154, place: "16 km ESE of Comandău, Romania" },
+    };
+    expect(featureToAttributes(fromApi, 7)).toMatchObject({ oid: 7, lon: 26.4453, lat: 45.6902, magnitude: 5.3, depth_km: 126.154, source: "USGS" });
+  });
   it("respinge feature-uri fara coordonate", () => {
     expect(featureToAttributes({ properties: {} }, 1)).toBeNull();
   });

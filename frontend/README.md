@@ -18,7 +18,7 @@ Alte comenzi: `npm run build` (build de producție în `dist/`), `npm test` (tes
 | Variabilă | Rol |
 |---|---|
 | `VITE_API_BASE_URL` | URL-ul API-ului Express (implicit `http://localhost:3000`) |
-| `VITE_USE_MOCKS` | `true` = date din `src/mocks/`, `false` = API-ul real |
+| `VITE_USE_MOCKS` | `false` (implicit) = API-ul real din `backend/`, `true` = date offline din `src/mocks/` |
 | `VITE_ARCGIS_API_KEY` | opțional; basemap-urile clasice (`topo-vector`, `gray-vector`, `osm`) merg fără cheie |
 | `VITE_ARCGIS_BASEMAP` | id-ul basemap-ului (implicit `topo-vector`) |
 
@@ -30,7 +30,7 @@ src/
   config.js        configurația din .env
   map/             MapView și layerele hărții
   api/             apelurile către API-ul backend
-  mocks/           date mock folosite până sunt gata endpoint-urile
+  mocks/           date offline (snapshot din Supabase) pentru lucru fără backend
   styles/          CSS
 tests/             teste Vitest pentru funcțiile pure
 ```
