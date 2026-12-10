@@ -58,6 +58,53 @@ app.get("/api/earthquakes", async (req, res) => {
   });
 });
 
+// GET /api/earthquakes/near?lat=45.7&lon=26.6&radius=50&minMag=3&limit=1000
+// radius in km; rezultatele sunt sortate dupa distanta
+app.get("/api/earthquakes/near", async (req, res) => {
+  const lat = parseFloat(req.query.lat);
+  const lon = parseFloat(req.query.lon);
+  const radius = parseFloat(req.query.radius);
+  const minMag = parseFloat(req.query.minMag ?? "0");
+  const limit = Math.min(parseInt(req.query.limit) || 1000, 5000);
+
+  if (
+    ![lat, lon, radius].every(Number.isFinite) ||
+    lat < -90 || lat > 90 ||
+    lon < -180 || lon > 180 ||
+    radius <= 0 || radius > 1000
+  ) {
+    return res.status(400).json({
+      error: "Parametri invalizi: lat (-90..90), lon (-180..180), radius in km (0..1000)",
+    });
+  }
+
+  const { data, error } = await supabase.rpc("earthquakes_near", {
+    p_lat: lat,
+    p_lon: lon,
+    p_radius_km: radius,
+    p_min_mag: Number.isFinite(minMag) ? minMag : 0,
+    p_limit: limit,
+  });
+  if (error) return res.status(500).json({ error: error.message });
+
+  res.json({
+    type: "FeatureCollection",
+    features: data.map((e) => ({
+      type: "Feature",
+      id: e.id,
+      geometry: { type: "Point", coordinates: [e.lon, e.lat] },
+      properties: {
+        id: e.id,
+        event_time: e.event_time,
+        magnitude: e.magnitude,
+        depth_km: e.depth_km,
+        place: e.place,
+        distance_km: Math.round(e.distance_km * 10) / 10,
+      },
+    })),
+  });
+});
+
 app.get("/api/me", requireAuth, (req, res) => res.json(req.user));
 
 const admin = express.Router();
