@@ -2,11 +2,19 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { createClient } = require("@supabase/supabase-js");
+const { createRemoteJWKSet } = require("jose");
+const { createAuth } = require("./middleware/auth");
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SECRET_KEY
 );
+
+const { requireAuth, requireRole } = createAuth({
+  supabase,
+  keys: createRemoteJWKSet(new URL(process.env.SUPABASE_JWKS_URL)),
+  issuer: `${process.env.SUPABASE_URL}/auth/v1`,
+});
 
 const app = express();
 app.use(cors());
@@ -49,6 +57,12 @@ app.get("/api/earthquakes", async (req, res) => {
     })),
   });
 });
+
+app.get("/api/me", requireAuth, (req, res) => res.json(req.user));
+
+const admin = express.Router();
+admin.use(requireAuth, requireRole("admin"));
+app.use("/api/admin", admin);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`API pornit pe http://localhost:${PORT}`));
