@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vrancea Time Machine – 3D</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/dark/main.css" />
+  <script src="https://js.arcgis.com/4.30/"></script>
+  <style>
+    html, body, #viewDiv { margin: 0; height: 100%; width: 100%; }
+    #legend {
+      position: absolute; bottom: 24px; left: 16px; padding: 10px 14px;
+      background: rgba(0,0,0,.65); color: #fff; font: 13px sans-serif; border-radius: 6px;
+    }
+    #legend span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div id="viewDiv"></div>
+  <div id="legend">
+    <div><b>Adâncime</b></div>
+    <div><span style="background:#ffd24d"></span>sub 30 km</div>
+    <div><span style="background:#ff8c1a"></span>30–100 km</div>
+    <div><span style="background:#e0191b"></span>peste 100 km</div>
+    <div id="count" style="margin-top:6px"></div>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:3000/api/earthquakes?minMag=3&limit=3000";
+    const ARCGIS_API_KEY = "AAPTavUDbV7XdzXz1Y_QXi-mBrg..5gbydwBu3gY7yc1MTwTWI3xQ1rmVNZ_ZBztiDRAANr8DxidSn2kWZi1f6xwJRt62oHx3I5jAuxHOFWJu-nOFW_OI01uAvLdfLXj24tD6Z0xXeuR3zPZbm1u170ztZ8nh6kK4zPA0gDbLMCuXfvYgxDqVa39DXlDwpy1RQZZieVyUmJ0o-p3xfZd1QaBPSKbCxY8VuxqNwfM5WGS81mgnqOHWRMrA3XI7-bvz44Xkdf5JscB2Nh_jWCKF_leYG68.AT1_Fbf5kzxN";
+
+    require([
+      "esri/config", "esri/Map", "esri/views/SceneView",
+      "esri/layers/GraphicsLayer", "esri/Graphic"
+    ], function (esriConfig, Map, SceneView, GraphicsLayer, Graphic) {
+
+      esriConfig.apiKey = ARCGIS_API_KEY;
+
+      const map = new Map({
+        basemap: "arcgis/imagery",
+        ground: "world-elevation"
+      });
+
+      // Teren semi-transparent, ca să se vadă hipocentrele de dedesubt
+      map.ground.opacity = 0.5;
+      map.ground.navigationConstraint = { type: "none" };
+
+      const view = new SceneView({
+        container: "viewDiv",
+        map: map,
+      camera: {
+        position: { longitude: 26.4, latitude: 43.9, z: 220000 },
+        tilt: 72,
+        heading: 0
+    }
+      });
+
+      const layer = new GraphicsLayer({
+        elevationInfo: { mode: "absolute-height" }
+      });
+      map.add(layer);
+
+      function colorFor(depthKm) {
+        if (depthKm < 30) return "#ffd24d";
+        if (depthKm < 100) return "#ff8c1a";
+        return "#e0191b";
+      }
+
+      function toGraphic(f) {
+        const [lon, lat] = f.geometry.coordinates;
+        const p = f.properties;
+        const size = Math.max(p.magnitude, 1) * 2500; // metri
+
+        return new Graphic({
+          geometry: { type: "point", longitude: lon, latitude: lat, z: -p.depth_km * 1000 },
+          symbol: {
+            type: "point-3d",
+            symbolLayers: [{
+              type: "object",
+              resource: { primitive: "sphere" },
+              material: { color: colorFor(p.depth_km) },
+              width: size, height: size, depth: size
+            }]
+          },
+          attributes: p,
+          popupTemplate: {
+            title: "Magnitudine {magnitude}",
+            content: "{place}<br>Adâncime: {depth_km} km<br>Data: {event_time}"
+          }
+        });
+      }
+
+      fetch(API_URL)
+        .then(r => r.json())
+        .then(data => {
+          layer.addMany(data.features.map(toGraphic));
+          document.getElementById("count").textContent = data.features.length + " cutremure";
+        })
+        .catch(err => {
+          console.error(err);
+          document.getElementById("count").textContent = "Eroare la încărcarea datelor";
+        });
+    });
+  </script>
+</body>
+</html>
