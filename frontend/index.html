@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vrancea Time Machine</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Vrancea Time Machine</div>
+      <!-- Butonul 2D/3D: T19 (Alexandru) -->
+      <button id="toggle-3d" class="btn" type="button" disabled title="Vizualizarea 3D vine în T19">2D / 3D</button>
+      <nav class="tabs">
+        <a href="#harta" class="tab active">Hartă</a>
+        <!-- Dashboard: T21, Locațiile mele: T15 (Alexandru) -->
+        <a href="#dashboard" class="tab disabled" aria-disabled="true">Dashboard</a>
+        <a href="#locatii" class="tab disabled" aria-disabled="true">Locațiile mele</a>
+      </nav>
+      <!-- Login: T13 (Alexandru) -->
+      <div id="auth-slot" class="auth-slot"><button class="btn" type="button" disabled>Login</button></div>
+      <button id="toggle-panel" class="btn panel-toggle" type="button" aria-controls="side-panel" aria-expanded="false">☰</button>
+    </header>
+
+    <main class="layout">
+      <aside id="side-panel" class="side-panel">
+        <section class="panel-section">
+          <h2>Date</h2>
+          <p id="data-status" class="status" role="status">Se încarcă…</p>
+        </section>
+        <!-- Filtre: T11 -->
+        <section id="filters-slot" class="panel-section"></section>
+        <!-- Căutare pe rază: T17 -->
+        <section id="radius-slot" class="panel-section"></section>
+        <!-- Legendă: T9 -->
+        <section id="legend-slot" class="panel-section"></section>
+      </aside>
+
+      <div class="map-area">
+        <div id="viewDiv" class="view"></div>
+        <!-- TimeSlider: T10 -->
+        <div id="timeslider-slot" class="timeslider-slot"></div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
