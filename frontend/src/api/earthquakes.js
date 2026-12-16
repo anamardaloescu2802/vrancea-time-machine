@@ -7,9 +7,15 @@ import { config } from "../config.js";
  * Implementat de Ana in backend/src/server.js (T6): fiecare Feature are geometrie
  * Point [lon, lat] si `properties` { id, event_time (ISO 8601), magnitude, depth_km, place }.
  * Serverul accepta si `limit` (implicit 5000); `maxMag` nu e inca filtrat pe server.
+ *
+ * Filtrele pe care serverul nu le suporta (`maxMag`, `minDepth`) se aplica in client,
+ * dupa raspuns (CLIENT_ONLY_FILTERS).
  */
 
 const PARAMS = ["from", "to", "minMag", "maxMag", "maxDepth", "limit"];
+
+/** Filtre ignorate de backend in prezent; le aplicam local pe raspuns. */
+export const CLIENT_ONLY_FILTERS = ["maxMag", "minDepth"];
 
 /** Construieste query string-ul din filtre, ignorand valorile goale. */
 export function buildEarthquakesQuery(filters = {}) {
@@ -22,20 +28,21 @@ export function buildEarthquakesQuery(filters = {}) {
   return params.toString();
 }
 
-/** Aplica filtrele local, cum le-ar aplica serverul. Folosit doar de mock. */
+/** Aplica filtrele local (modul offline si filtrele pe care serverul nu le suporta). */
 export function filterFeatures(features, filters = {}) {
   const from = filters.from ? new Date(filters.from).getTime() : -Infinity;
   const to = filters.to ? new Date(filters.to).getTime() : Infinity;
   const num = (v, fallback) => (v === undefined || v === null || v === "" ? fallback : Number(v));
   const minMag = num(filters.minMag, -Infinity);
   const maxMag = num(filters.maxMag, Infinity);
+  const minDepth = num(filters.minDepth, -Infinity);
   const maxDepth = num(filters.maxDepth, Infinity);
 
   return features.filter(({ properties: p }) => {
     const t = new Date(p.event_time).getTime();
     return t >= from && t <= to
       && (p.magnitude ?? -Infinity) >= minMag && (p.magnitude ?? -Infinity) <= maxMag
-      && (p.depth_km ?? 0) <= maxDepth;
+      && (p.depth_km ?? 0) >= minDepth && (p.depth_km ?? 0) <= maxDepth;
   });
 }
 
@@ -58,12 +65,13 @@ async function fetchFromApi(filters, signal) {
   if (data?.type !== "FeatureCollection" || !Array.isArray(data.features)) {
     throw new Error("Raspunsul de la /api/earthquakes nu este un GeoJSON FeatureCollection");
   }
-  return data;
+  const clientFilters = Object.fromEntries(CLIENT_ONLY_FILTERS.map((k) => [k, filters[k]]));
+  return { ...data, features: filterFeatures(data.features, clientFilters) };
 }
 
 /**
  * Incarca cutremurele filtrate.
- * @param {{from?:string|Date,to?:string|Date,minMag?:number,maxMag?:number,maxDepth?:number}} [filters]
+ * @param {{from?:string|Date,to?:string|Date,minMag?:number,maxMag?:number,minDepth?:number,maxDepth?:number}} [filters]
  * @param {{signal?: AbortSignal}} [options]
  * @returns {Promise<GeoJSON.FeatureCollection>}
  */

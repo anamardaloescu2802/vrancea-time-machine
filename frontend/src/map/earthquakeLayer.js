@@ -38,3 +38,14 @@ export function createEarthquakeLayer(fc) {
   });
 }
 
+
+/**
+ * T11: inlocuieste datele din layer dupa schimbarea filtrelor.
+ * Sursa unui FeatureLayer client-side se modifica doar prin applyEdits.
+ */
+export async function replaceEarthquakes(layer, fc) {
+  const { features: existing } = await layer.queryFeatures({ where: "1=1", returnGeometry: false, outFields: ["oid"] });
+  const addFeatures = featureCollectionToGraphics(fc);
+  if (!existing.length && !addFeatures.length) return;
+  await layer.applyEdits({ deleteFeatures: existing, addFeatures });
+}

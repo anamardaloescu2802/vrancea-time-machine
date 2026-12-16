@@ -89,3 +89,22 @@ html, body { margin: 0; height: 100%; }
 .eq-popup th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; color: var(--muted); white-space: nowrap; }
 .eq-popup td { padding: 3px 0; }
 #legend-slot arcgis-legend { display: block; }
+
+/* T11: panoul de filtre */
+.filters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 0.82rem; color: var(--muted); }
+.field input {
+  font: inherit; color: var(--fg); padding: 5px 6px; min-width: 0; width: 100%;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+}
+.field input[aria-invalid="true"] { border-color: var(--accent); }
+.field-error { color: var(--accent); min-height: 1em; font-size: 0.75rem; }
+.actions { display: flex; gap: 8px; margin-top: 6px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:disabled { opacity: 0.6; color: #fff; }
+.badge {
+  display: inline-block; min-width: 1.4em; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 0.75rem; text-align: center;
+}
+.panel-section + .panel-section { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 4px; }
+.panel-section:empty { display: none; }
