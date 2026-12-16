@@ -13,7 +13,7 @@ export function parseNumber(raw) {
   return text === "" ? null : Number(text);
 }
 
-const inRange = (n, { min, max }) => n !== null && n >= min && n <= max;
+export const inRange = (n, { min, max }) => n !== null && n >= min && n <= max;
 
 export function parseLocationForm(values = {}) {
   const errors = {};

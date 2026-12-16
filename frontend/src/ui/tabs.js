@@ -1,6 +1,6 @@
 export function mountTabs(onChange) {
   const views = [...document.querySelectorAll("#side-panel > [data-view]")];
-  const tabs = [...document.querySelectorAll(".tabs .tab")];
+  const tabs = [...document.querySelectorAll('.topbar a[href^="#"]')];
 
   function apply() {
     const wanted = location.hash.slice(1);
