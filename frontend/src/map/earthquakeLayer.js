@@ -35,6 +35,8 @@ export function createEarthquakeLayer(fc) {
     renderer: createPointsRenderer(),
     popupTemplate: createEarthquakePopupTemplate(),
     outFields: ["*"],
+    // T10: filtrarea temporala dupa view.timeExtent (TimeSlider)
+    timeInfo: { startField: "event_time", interval: { value: 1, unit: "years" } },
   });
 }
 
