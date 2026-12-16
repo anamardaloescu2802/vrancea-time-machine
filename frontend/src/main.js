@@ -8,6 +8,7 @@ import { mountLegend } from "./ui/legend.js";
 import { mountFiltersPanel } from "./ui/filtersPanel.js";
 import { mountTimeSlider } from "./ui/timeSlider.js";
 import { mountDisplayToggle } from "./ui/displayToggle.js";
+import { mountRadiusPanel } from "./ui/radiusPanel.js";
 
 const status = document.getElementById("data-status");
 function setStatus(text, isError = false) {
@@ -54,6 +55,7 @@ view.when(async () => {
   mountDisplayToggle(document.getElementById("display-slot"), layer, view);
   mountLegend(document.getElementById("legend-slot"), view, layer);
   mountFiltersPanel(document.getElementById("filters-slot"), loadEarthquakes);
+  mountRadiusPanel(document.getElementById("radius-slot"), view);
   const timeSlider = mountTimeSlider(document.getElementById("timeslider-slot"), view, layer);
   onEarthquakesLoaded((fc) => timeSlider.update(fc));
   await loadEarthquakes();
