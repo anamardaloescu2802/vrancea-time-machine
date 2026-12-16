@@ -12,9 +12,9 @@
       <button id="toggle-3d" class="btn" type="button" disabled title="Vizualizarea 3D vine în T19">2D / 3D</button>
       <nav class="tabs">
         <a href="#harta" class="tab active">Hartă</a>
-        <!-- Dashboard: T21, Locațiile mele: T15 (Alexandru) -->
+        <!-- Dashboard: T21 (Alexandru) -->
         <a href="#dashboard" class="tab disabled" aria-disabled="true">Dashboard</a>
-        <a href="#locatii" class="tab disabled" aria-disabled="true">Locațiile mele</a>
+        <a href="#locatii" class="tab">Locațiile mele</a>
       </nav>
       <!-- Login: T13 (Alexandru) -->
       <div id="auth-slot" class="auth-slot"></div>
@@ -23,18 +23,21 @@
 
     <main class="layout">
       <aside id="side-panel" class="side-panel">
-        <section class="panel-section">
-          <h2>Date</h2>
-          <p id="data-status" class="status" role="status">Se încarcă…</p>
-        </section>
-        <!-- Filtre: T11 -->
-        <section id="filters-slot" class="panel-section"></section>
-        <!-- Căutare pe rază: T17 -->
-        <section id="radius-slot" class="panel-section"></section>
-        <!-- Puncte / heatmap: T18 -->
-        <section id="display-slot" class="panel-section"></section>
-        <!-- Legendă: T9 -->
-        <section id="legend-slot" class="panel-section"></section>
+        <div data-view="harta">
+          <section class="panel-section">
+            <h2>Date</h2>
+            <p id="data-status" class="status" role="status">Se încarcă…</p>
+          </section>
+          <!-- Filtre: T11 -->
+          <section id="filters-slot" class="panel-section"></section>
+          <!-- Căutare pe rază: T17 -->
+          <section id="radius-slot" class="panel-section"></section>
+          <!-- Puncte / heatmap: T18 -->
+          <section id="display-slot" class="panel-section"></section>
+          <!-- Legendă: T9 -->
+          <section id="legend-slot" class="panel-section"></section>
+        </div>
+        <section id="locations-slot" class="panel-section" data-view="locatii" hidden></section>
       </aside>
 
       <div class="map-area">

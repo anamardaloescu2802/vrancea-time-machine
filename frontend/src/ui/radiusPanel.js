@@ -145,4 +145,6 @@ export function mountRadiusPanel(container, view) {
       .then(() => view.openPopup({ features: [graphic], location: graphic.geometry }))
       .catch(() => {});
   });
+
+  return { cancelPicking: () => setPicking(false) };
 }

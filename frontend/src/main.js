@@ -11,6 +11,8 @@ import { mountDisplayToggle } from "./ui/displayToggle.js";
 import { mountRadiusPanel } from "./ui/radiusPanel.js";
 import { mountAuthSlot } from "./ui/authSlot.js";
 import { openAuthDialog } from "./ui/authDialog.js";
+import { mountTabs } from "./ui/tabs.js";
+import { mountLocationsPanel } from "./ui/locationsPanel.js";
 import { logout } from "./api/auth.js";
 import { setUnauthorizedHandler } from "./api/client.js";
 
@@ -35,6 +37,8 @@ const dataListeners = [];
 export function onEarthquakesLoaded(listener) {
   dataListeners.push(listener);
 }
+
+const pointPickers = [];
 
 let pending = null;
 /** Incarca cutremurele cu filtrele date si inlocuieste datele din layer. */
@@ -65,7 +69,7 @@ view.when(async () => {
   mountDisplayToggle(document.getElementById("display-slot"), layer, view);
   mountLegend(document.getElementById("legend-slot"), view, layer);
   mountFiltersPanel(document.getElementById("filters-slot"), loadEarthquakes);
-  mountRadiusPanel(document.getElementById("radius-slot"), view);
+  pointPickers.push(mountRadiusPanel(document.getElementById("radius-slot"), view));
   const timeSlider = mountTimeSlider(document.getElementById("timeslider-slot"), view, layer);
   onEarthquakesLoaded((fc) => timeSlider.update(fc));
   await loadEarthquakes();
@@ -77,7 +81,16 @@ view.when(async () => {
 // Panoul lateral pliabil pe ecrane mici
 const panel = document.getElementById("side-panel");
 const toggle = document.getElementById("toggle-panel");
-toggle.addEventListener("click", () => {
-  const open = panel.classList.toggle("open");
+function setPanelOpen(open) {
+  panel.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.addEventListener("click", () => setPanelOpen(!panel.classList.contains("open")));
+
+const locationsPanel = mountLocationsPanel(document.getElementById("locations-slot"), view, { setPanelOpen });
+pointPickers.push(locationsPanel);
+mountTabs((current) => {
+  pointPickers.forEach((p) => p.cancelPicking());
+  locationsPanel.setActive(current === "locatii");
 });
+document.querySelector(".tabs").addEventListener("click", () => setPanelOpen(true));
