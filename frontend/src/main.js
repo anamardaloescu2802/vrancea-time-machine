@@ -9,6 +9,16 @@ import { mountFiltersPanel } from "./ui/filtersPanel.js";
 import { mountTimeSlider } from "./ui/timeSlider.js";
 import { mountDisplayToggle } from "./ui/displayToggle.js";
 import { mountRadiusPanel } from "./ui/radiusPanel.js";
+import { mountAuthSlot } from "./ui/authSlot.js";
+import { openAuthDialog } from "./ui/authDialog.js";
+import { logout } from "./api/auth.js";
+import { setUnauthorizedHandler } from "./api/client.js";
+
+mountAuthSlot(document.getElementById("auth-slot"));
+setUnauthorizedHandler(() => {
+  logout().catch(console.error);
+  openAuthDialog({ message: "Sesiunea a expirat. Intră din nou în cont." });
+});
 
 const status = document.getElementById("data-status");
 function setStatus(text, isError = false) {
