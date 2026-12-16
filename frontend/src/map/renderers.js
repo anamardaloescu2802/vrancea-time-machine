@@ -33,3 +33,28 @@ export function createPointsRenderer() {
     ],
   };
 }
+
+/** T18: rampa de culori a heatmap-ului (transparent -> galben -> portocaliu -> rosu). */
+export const HEATMAP_COLOR_STOPS = [
+  { ratio: 0, color: [255, 210, 77, 0] },
+  { ratio: 0.08, color: [255, 210, 77, 0.55] },
+  { ratio: 0.3, color: [255, 160, 40, 0.75] },
+  { ratio: 0.6, color: [255, 120, 26, 0.85] },
+  { ratio: 0.85, color: [224, 25, 27, 0.9] },
+  { ratio: 1, color: [140, 10, 20, 0.95] },
+];
+
+/**
+ * T18: heatmap cu frecventa cutremurelor (F3), pe acelasi FeatureLayer.
+ * Densitatea e calculata pe ecran (fara referenceScale), deci se adapteaza la zoom.
+ */
+export function createHeatmapRenderer() {
+  return {
+    type: "heatmap",
+    colorStops: HEATMAP_COLOR_STOPS,
+    radius: 16,
+    minDensity: 0,
+    maxDensity: 0.04,
+    legendOptions: { minLabel: "Puține cutremure", maxLabel: "Multe cutremure" },
+  };
+}
