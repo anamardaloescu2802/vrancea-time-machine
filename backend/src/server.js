@@ -4,6 +4,7 @@ const cors = require("cors");
 const { createClient } = require("@supabase/supabase-js");
 const { createRemoteJWKSet } = require("jose");
 const { createAuth } = require("./middleware/auth");
+const { createLocationsRouter } = require("./routes/locations");
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -204,6 +205,8 @@ app.get("/api/felt", async (req, res) => {
 });
 
 app.get("/api/me", requireAuth, (req, res) => res.json(req.user));
+
+app.use("/api/locations", createLocationsRouter({ supabase, requireAuth }));
 
 const admin = express.Router();
 admin.use(requireAuth, requireRole("admin"));
