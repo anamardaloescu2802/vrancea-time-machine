@@ -83,3 +83,55 @@ html, body { margin: 0; height: 100%; }
   }
   .side-panel.open { transform: translateX(0); }
 }
+
+/* T9: popup si legenda */
+.eq-popup { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.eq-popup th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; color: var(--muted); white-space: nowrap; }
+.eq-popup td { padding: 3px 0; }
+#legend-slot arcgis-legend { display: block; }
+
+/* T11: panoul de filtre */
+.filters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 0.82rem; color: var(--muted); }
+.field input {
+  font: inherit; color: var(--fg); padding: 5px 6px; min-width: 0; width: 100%;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+}
+.field input[aria-invalid="true"] { border-color: var(--accent); }
+.field-error { color: var(--accent); min-height: 1em; font-size: 0.75rem; }
+.actions { display: flex; gap: 8px; margin-top: 6px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:disabled { opacity: 0.6; color: #fff; }
+.badge {
+  display: inline-block; min-width: 1.4em; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 0.75rem; text-align: center;
+}
+.panel-section + .panel-section { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 4px; }
+.panel-section:empty { display: none; }
+
+/* T10: TimeSlider */
+.timeslider-slot { border-top: 1px solid var(--border); background: var(--bg); padding: 6px 12px 8px; }
+.timebar-info { display: flex; gap: 12px; align-items: baseline; font-size: 0.85rem; margin-bottom: 4px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.timeslider-slot arcgis-time-bar { display: block; }
+
+/* T18: comutare puncte / heatmap */
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.segmented label { cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span { display: block; padding: 6px 14px; font-size: 0.9rem; }
+.segmented input:checked + span { background: var(--accent); color: #fff; }
+.segmented input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
+.segmented label + label span { border-left: 1px solid var(--border); }
+
+/* T17: cautare pe raza */
+.radius-point { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.btn.active { background: #fde8e7; border-color: var(--accent); color: var(--accent); }
+.result-list { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.result {
+  width: 100%; text-align: left; font: inherit; font-size: 0.85rem; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
+}
+.result:hover, .result:focus-visible { border-color: var(--accent); }
+.result .muted { display: block; font-size: 0.78rem; }
+.radius-results p { margin: 6px 0; font-size: 0.9rem; }
