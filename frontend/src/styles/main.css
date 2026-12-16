@@ -83,3 +83,9 @@ html, body { margin: 0; height: 100%; }
   }
   .side-panel.open { transform: translateX(0); }
 }
+
+/* T9: popup si legenda */
+.eq-popup { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.eq-popup th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; color: var(--muted); white-space: nowrap; }
+.eq-popup td { padding: 3px 0; }
+#legend-slot arcgis-legend { display: block; }

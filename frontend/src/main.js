@@ -4,6 +4,7 @@ import { config } from "./config.js";
 import { createMapView } from "./map/mapView.js";
 import { createEarthquakeLayer } from "./map/earthquakeLayer.js";
 import { fetchEarthquakes } from "./api/earthquakes.js";
+import { mountLegend } from "./ui/legend.js";
 
 const status = document.getElementById("data-status");
 function setStatus(text, isError = false) {
@@ -20,6 +21,7 @@ async function loadEarthquakes() {
     const layer = createEarthquakeLayer(fc);
     map.add(layer);
     await layer.load();
+    mountLegend(document.getElementById("legend-slot"), view, layer);
     const count = fc.features.length;
     const source = config.useMocks ? " (date mock)" : "";
     setStatus(count ? `${count} cutremure afișate${source}.` : "Nu există cutremure pentru filtrele alese.");
