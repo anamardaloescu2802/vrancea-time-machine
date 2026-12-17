@@ -19,6 +19,7 @@ Alte comenzi: `npm run build` (build de producție în `dist/`), `npm test` (tes
 |---|---|
 | `VITE_API_BASE_URL` | URL-ul API-ului Express (implicit `http://localhost:3000`) |
 | `VITE_USE_MOCKS` | `false` (implicit) = API-ul real din `backend/`, `true` = date offline din `src/mocks/` |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase Auth pentru login; aceleași valori ca în `backend/.env`. Fără ele, butonul Login e dezactivat |
 | `VITE_ARCGIS_API_KEY` | opțional; basemap-urile clasice (`topo-vector`, `gray-vector`, `osm`) merg fără cheie |
 | `VITE_ARCGIS_BASEMAP` | id-ul basemap-ului (implicit `topo-vector`) |
 

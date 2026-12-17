@@ -29,6 +29,7 @@ html, body { margin: 0; height: 100%; }
   border-radius: 6px;
   color: var(--fg);
   text-decoration: none;
+  white-space: nowrap;
 }
 .tab.active { background: #fde8e7; color: var(--accent); font-weight: 600; }
 .tab.disabled { color: var(--muted); pointer-events: none; }
@@ -38,10 +39,12 @@ html, body { margin: 0; height: 100%; }
   border-radius: 6px;
   padding: 6px 10px;
   font: inherit;
+  white-space: nowrap;
   cursor: pointer;
 }
 .btn:disabled { color: var(--muted); cursor: not-allowed; }
 .panel-toggle { display: none; }
+.auth-email { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
 
 .layout {
   display: flex;
@@ -68,9 +71,14 @@ html, body { margin: 0; height: 100%; }
 .view { flex: 1; min-height: 0; }
 .timeslider-slot:empty { display: none; }
 
+@media (max-width: 1100px) {
+  .auth-email { display: none; }
+}
 @media (max-width: 768px) {
-  .tabs, .auth-slot, #toggle-3d { display: none; }
-  .panel-toggle { display: inline-block; margin-left: auto; }
+  .tabs, #toggle-3d { display: none; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .logo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; }
+  .panel-toggle { display: inline-block; }
   .side-panel {
     position: absolute;
     top: var(--topbar-h);
@@ -135,3 +143,18 @@ html, body { margin: 0; height: 100%; }
 .result:hover, .result:focus-visible { border-color: var(--accent); }
 .result .muted { display: block; font-size: 0.78rem; }
 .radius-results p { margin: 6px 0; font-size: 0.9rem; }
+
+/* T13: login si inregistrare */
+[hidden] { display: none !important; }
+.auth-slot { display: flex; align-items: center; gap: 8px; }
+.auth-dialog {
+  width: min(360px, calc(100vw - 32px)); padding: 20px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.auth-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.auth-form { display: flex; flex-direction: column; gap: 8px; }
+.auth-head { display: flex; justify-content: space-between; align-items: center; }
+.auth-head h2 { margin: 0; font-size: 1.15rem; }
+.auth-form p { margin: 0; font-size: 0.9rem; }
+.auth-form p:empty { display: none; }
+.link { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
