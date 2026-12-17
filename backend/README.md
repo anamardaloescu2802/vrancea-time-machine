@@ -8,6 +8,8 @@ npm start     # http://localhost:3000
 
 Fisierul `.env` sta in `backend/` (vezi `.env.example`).
 
+Scripturile din `sql/` se ruleaza in ordine, in SQL Editor din Supabase.
+
 Cont admin (SQL Editor in Supabase):
 
 ```sql
