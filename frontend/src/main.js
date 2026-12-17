@@ -13,6 +13,7 @@ import { mountAuthSlot } from "./ui/authSlot.js";
 import { openAuthDialog } from "./ui/authDialog.js";
 import { mountTabs } from "./ui/tabs.js";
 import { mountLocationsPanel } from "./ui/locationsPanel.js";
+import { mountNotificationSettingsPanel } from "./ui/notificationSettingsPanel.js";
 import { logout } from "./api/auth.js";
 import { setUnauthorizedHandler } from "./api/client.js";
 
@@ -89,8 +90,11 @@ toggle.addEventListener("click", () => setPanelOpen(!panel.classList.contains("o
 
 const locationsPanel = mountLocationsPanel(document.getElementById("locations-slot"), view, { setPanelOpen });
 pointPickers.push(locationsPanel);
+mountNotificationSettingsPanel(document.getElementById("settings-slot"));
 mountTabs((current) => {
   pointPickers.forEach((p) => p.cancelPicking());
   locationsPanel.setActive(current === "locatii");
 });
-document.querySelector(".tabs").addEventListener("click", () => setPanelOpen(true));
+document.querySelector(".topbar").addEventListener("click", (e) => {
+  if (e.target.closest("a")) setPanelOpen(true);
+});
